@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Api/Api.csproj" />
+    <Project Path="src/Application/Application.csproj" />
+    <Project Path="src/Domain/Domain.csproj" />
+    <Project Path="src/Infrastructure/Infrastructure.csproj" />
+    <Project Path="src/WorkerService/WorkerService.csproj" Id="f5aad36a-d323-4495-a999-3ddf3dcf4535" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DomainUnitTest/DomainUnitTest.csproj" Id="2cd82f36-6ca4-4b79-927a-298f9595e644" />
+  </Folder>
+</Solution>
