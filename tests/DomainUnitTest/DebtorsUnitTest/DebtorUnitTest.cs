@@ -31,10 +31,11 @@ namespace DomainUnitTest.DebtorsUnitTest
                 new Warning(WarningLevel.Level3, "Level 3", "Level 3 description", now.AddMinutes(2)),
             });
 
-            var debtor = new Debtor("John Doe", "123456", 500);
+            var john = new Debtor("John Doe", "123456", 500);
+            john.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
-                debtor
+                john
             });
             await context.SaveChangesAsync();
 
@@ -43,10 +44,14 @@ namespace DomainUnitTest.DebtorsUnitTest
             // Act
             await service.WarnDebtors();
 
+            var dan = new Debtor("Dan Doe", "123450", 100);
+            dan.ValueRowVersionForTest();
+            var joe = new Debtor("Joe Doe", "123451", 600);
+            joe.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
-                new Debtor("Dan Doe", "123450", 100),
-                new Debtor("Joe Doe", "123451", 600)
+                dan,
+                joe
             });
 
             var warningLevel1 = context.Warnings.First(a=>a.Level == WarningLevel.Level1);
@@ -59,9 +64,11 @@ namespace DomainUnitTest.DebtorsUnitTest
 
             await service.WarnDebtors();
 
+            var mon = new Debtor("Mon Doe", "123452", 510);
+            mon.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
-                new Debtor("Mon Doe", "123452", 510)
+                mon
             });
 
             warningLevel2 = context.Warnings.First(a => a.Level == WarningLevel.Level2);
@@ -82,17 +89,17 @@ namespace DomainUnitTest.DebtorsUnitTest
             Assert.Equal(lastDebtors.Where(a => a.Level == WarningLevel.Level2).Count(), debtors.Where(a => a.LastLevel == WarningLevel.Level2).Count());
             Assert.Equal(lastDebtors.Where(a => a.Level == WarningLevel.Level3).Count(), debtors.Where(a => a.LastLevel == WarningLevel.Level3).Count());
 
-            var dan = context.Debtors.Where(a => a.FullName == "Dan Doe" && a.MobileNumber == "123450").First();
-            var jhon = context.Debtors.Where(a => a.FullName == "John Doe" && a.MobileNumber == "123456").First();
-            var joe = context.Debtors.Where(a => a.FullName == "Joe Doe" && a.MobileNumber == "123451").First();
-            var mon = context.Debtors.Where(a => a.FullName == "Mon Doe" && a.MobileNumber == "123452").First();
+            dan = context.Debtors.Where(a => a.FullName == "Dan Doe" && a.MobileNumber == "123450").First();
+            john = context.Debtors.Where(a => a.FullName == "John Doe" && a.MobileNumber == "123456").First();
+            joe = context.Debtors.Where(a => a.FullName == "Joe Doe" && a.MobileNumber == "123451").First();
+            mon = context.Debtors.Where(a => a.FullName == "Mon Doe" && a.MobileNumber == "123452").First();
 
             dan.LastLevel.Should().BeNull();
-            jhon.LastLevel.Should().Be(WarningLevel.Level3);
+            john.LastLevel.Should().Be(WarningLevel.Level3);
             joe.LastLevel.Should().Be(WarningLevel.Level2);
             mon.LastLevel.Should().Be(WarningLevel.Level1);
 
-            jhon.LastLevel.Should().Be(WarningLevel.Level3);
+            john.LastLevel.Should().Be(WarningLevel.Level3);
             joe.LastLevel.Should().Be(WarningLevel.Level2);
             mon.LastLevel.Should().Be(WarningLevel.Level1);
         }
@@ -116,10 +123,11 @@ namespace DomainUnitTest.DebtorsUnitTest
                 new Warning(WarningLevel.Level1, "Level 1", "Level 1 description", now),
             });
 
-            var debtor = new Debtor("John Doe", "123456", 500);
+            var john = new Debtor("John Doe", "123456", 500);
+            john.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
-                debtor
+                john
             });
             await context.SaveChangesAsync();
 
@@ -156,12 +164,13 @@ namespace DomainUnitTest.DebtorsUnitTest
                 new Warning(WarningLevel.Level2, "Level 2", "Level 2 description", now),
             });
 
-            var debtor = new Debtor("John Doe", "123456", 500);
+            var john = new Debtor("John Doe", "123456", 500);
+            john.ValueRowVersionForTest();
 
-            debtor.WarnDebtor(WarningLevel.Level1, "Level1", "Level1", DateTime.Now, debtor.Debt);
+            john.WarnDebtor(WarningLevel.Level1, "Level1", "Level1", DateTime.Now, john.Debt);
             context.Debtors.AddRange(new List<Debtor>
             {
-                debtor
+                john
             });
             await context.SaveChangesAsync();
 
@@ -201,6 +210,7 @@ namespace DomainUnitTest.DebtorsUnitTest
             var debtor = new Debtor("John Doe", "123456", 500);
 
             debtor.WarnDebtor(WarningLevel.Level2, "Level2", "Level2", DateTime.Now, debtor.Debt);
+            debtor.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
                 debtor
@@ -241,9 +251,11 @@ namespace DomainUnitTest.DebtorsUnitTest
                 new Warning(WarningLevel.Level1, "Level 1", "Level 1 description", now),
             });
 
+            var john = new Debtor("John Doe", "123456", 500);
+            john.ValueRowVersionForTest();
             context.Debtors.AddRange(new List<Debtor>
             {
-                 new Debtor("John Doe", "123456", 500)
+                john
             });
             await context.SaveChangesAsync();
 

@@ -11,7 +11,7 @@ namespace Application.Dtos.Debtors
     public class DebtorDto
     {
         public long Id { get; set; }
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
         public string MobileNumber { get; set; }
         public decimal Debt { get; set; }
         public WarningLevel? Level { get; set; }

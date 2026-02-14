@@ -12,5 +12,7 @@ namespace WorkerService.Configurations
         public string TriggerKey { get; set; }
         public string CronSchedule { get; set; }
         public int MinDebtToSendWarning { get; set; }
+        public int MaxRetryCount { get; set; }
+        public int MaxRetryDelay { get; set; }
     }
 }

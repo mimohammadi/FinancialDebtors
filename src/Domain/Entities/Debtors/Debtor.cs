@@ -64,5 +64,10 @@ namespace Domain.Entities.Debtors
             DeletedOn = DateTime.Now;
             RowVersion = RowVersion;
         }
+
+        public void ValueRowVersionForTest()
+        {
+            RowVersion = BitConverter.GetBytes(DateTime.UtcNow.Ticks);
+        }
     }
 }

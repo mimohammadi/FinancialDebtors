@@ -1,10 +1,15 @@
-﻿using DomainUnitTest.Configurations;
-using FluentAssertions;
+﻿using FluentAssertions;
 using Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using WorkerService.Configurations;
 
-namespace DomainUnitTest.DebtorsIntegrationTests
+namespace IntegrationTest.DebtorsIntegrationTests
 {
     public class DebtorsIntegrationTest
     {

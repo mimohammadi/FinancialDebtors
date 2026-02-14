@@ -15,9 +15,19 @@ using WorkerService.Services;
 
 var builder = Host.CreateApplicationBuilder(args);
 
+var warnDebtorsWorkerConfig = builder.Configuration.GetSection("WarnDebtorsWorkerConfig").Get<WarnDebtorsWorkerConfig>();
+builder.Services.AddSingleton<WarnDebtorsWorkerConfig>(warnDebtorsWorkerConfig);
+
 var connetctionString = builder.Configuration.GetConnectionString("DefaultConnectionString");
 builder.Services.AddDbContext<DataBaseContext>(options =>
-    options.UseSqlServer(connetctionString));
+    options.UseSqlServer(connetctionString, sqlOptions =>
+    {
+        sqlOptions.EnableRetryOnFailure(
+        maxRetryCount: warnDebtorsWorkerConfig.MaxRetryCount,
+        maxRetryDelay: TimeSpan.FromSeconds(warnDebtorsWorkerConfig.MaxRetryDelay),
+        errorNumbersToAdd: null
+    );
+ }));
 
 builder.Services.AddScoped<IWarningRepository, WarningRepository>();
 builder.Services.AddScoped<IDebtorRepository, DebtorRepository>();
@@ -28,9 +38,6 @@ builder.Services.AddScoped<ILastDebtorService, LastDebtorService>();
 builder.Services.AddScoped<IDebtorService, DebtorService>();
 builder.Services.AddScoped<IWarningService, WarningService>();
 builder.Services.AddScoped<IWarnDebrorsService, WarnDebtorsService>();
-
-var warnDebtorsWorkerConfig = builder.Configuration.GetSection("WarnDebtorsWorkerConfig").Get<WarnDebtorsWorkerConfig>();
-builder.Services.AddSingleton<WarnDebtorsWorkerConfig>(warnDebtorsWorkerConfig);
 
 builder.Services.AddQuartz(q =>
 {

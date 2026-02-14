@@ -29,6 +29,13 @@ namespace Infrastructure
             modelBuilder.ApplyConfigurationsFromAssembly(assembly);
 
             base.OnModelCreating(modelBuilder);
+
+            if (Database.ProviderName == "Microsoft.EntityFrameworkCore.InMemory")
+            {
+                modelBuilder.Entity<Debtor>()
+                    .Property(d => d.RowVersion)
+                    .ValueGeneratedNever();
+            }
         }
     }
 }
